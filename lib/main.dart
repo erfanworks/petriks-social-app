@@ -1,48 +1,32 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:get/get.dart';
-import 'package:petriks_flutter_app/routes/app_routes/app_routes.dart';
-import 'package:petriks_flutter_app/routes/app_routes/app_routes_file.dart';
-import 'constant/const_color.dart';
-import 'initializer.dart';
-import 'widget/KeyboardDoneBar/keyboard_done_bar.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:petriks_flutter_app/config/bloc/app_bloc_observer.dart';
+import 'package:petriks_flutter_app/config/dependency/dependency_injection.dart';
+import 'package:petriks_flutter_app/my_app.dart';
 
 void main() async {
+  Bloc.observer = AppBlocObserver();
+
+  if (kDebugMode) {
+    ErrorWidget.builder = (FlutterErrorDetails details) {
+      debugPrint('Flutter error: ${details.exception}');
+      return const Center(child: Text('Oops, something went wrong'));
+    };
+  }
+
   WidgetsFlutterBinding.ensureInitialized();
-  await init();
-  await ScreenUtil.ensureScreenSize();
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
   ]);
 
-  runApp(const MainApp());
+  await init();
+  runApp(const MyApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return ScreenUtilInit(
-      designSize: const Size(375, 812),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: (context, child) {
-        return GetMaterialApp(
-          // navigatorObservers: [BackStackObserver()],
-          builder: (context, child) =>
-              KeyboardDoneBar(child: child ?? const SizedBox.shrink()),
-          debugShowCheckedModeBanner: false,
-          themeMode: ThemeMode.light,
-          theme: ThemeData(scaffoldBackgroundColor: ConstColor.backgroundColor),
-          defaultTransition: Transition.noTransition,
-          getPages: appRouteFile,
-          initialRoute: AppRoutes.splashScreen
-        );
-      },
-    );
-  }
+Future<void> init() async {
+  DependencyInjection().dependencies();
 }
