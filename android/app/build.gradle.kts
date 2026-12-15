@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "com.example.petrkis_flutter_app"
-    compileSdk = flutter.compileSdkVersion
+    // Pin to installed SDK (android-36). Flutter/tools may request 37 which is not present as android-37.
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
