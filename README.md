@@ -1,6 +1,6 @@
-# Petriks — Social Connection App
+# Petriks - Social Connection App
 
-**A social connection app built with Flutter & GetX, with real-time messaging powered by Socket.IO.**
+**A social app built with Flutter and GetX. Real-time chat runs on Socket.IO.**
 
 <p>
   <img src="https://img.shields.io/badge/Flutter-02569B?style=for-the-badge&logo=flutter&logoColor=white" alt="Flutter" />
@@ -12,16 +12,16 @@
 
 ## Overview
 
-Petriks is a social connection platform that helps people discover each other, find events and hangout spots, and connect in real time. It combines a REST API (Dio) for core data with Socket.IO for live messaging and updates, wrapped in a GetX-based Flutter architecture.
+Petriks helps people find each other, discover events and hangout spots, and chat in real time. I used Dio for REST API calls and Socket.IO for live messages and updates. State management uses GetX.
 
 ## Key Features
 
-- **People & place discovery** — browse profiles, events, and hangout locations
-- **Real-time messaging** — live chat and updates powered by Socket.IO
-- **Events & offers** — discover local events, parties, and promotional offers
-- **Location-aware content** — map-based browsing of nearby people and places
-- **Rich media profiles** — photo uploads, banners, and visual feeds with shimmer loading states
-- **Auth flows** — sign-up, login, and verification with persistent sessions
+- **People and place discovery** - browse profiles, events, and hangout locations
+- **Real-time messaging** - live chat and updates powered by Socket.IO
+- **Events and offers** - discover local events, parties, and promotional offers
+- **Location-based content** - map-based browsing of nearby people and places
+- **Profiles with media** - photo uploads, banners, and visual feeds with shimmer loading states
+- **Auth flows** - sign-up, login, and verification with persistent sessions
 
 ## Tech Stack
 
@@ -66,9 +66,9 @@ flutter run
 
 ## License
 
-This project is licensed under the MIT License — see [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License - see [LICENSE](LICENSE) for details.
 
 ## Developer
 
-Built by [Md. Erfan Hasnat](https://github.com/erfanworks) — Flutter Developer | iOS & Android Apps | Full-Cycle Product Dev.
+I built this app. I'm [Md. Erfan Hasnat](https://github.com/erfanworks), a Flutter developer for iOS and Android apps.
 Portfolio: https://shawon-flutter.vercel.app · LinkedIn: https://www.linkedin.com/in/erfan-hasnat-shawon-6471b238a
