@@ -1,5 +1,7 @@
+import 'package:auto_route/auto_route.dart';
 import 'package:petriks_flutter_app/config/bloc/safe_cubit.dart';
 import 'package:petriks_flutter_app/config/route/app_router.dart';
+import 'package:petriks_flutter_app/core/service/session/app_session.dart';
 import 'package:petriks_flutter_app/config/route/app_router.gr.dart';
 
 class SplashScreenCubit extends SafeCubit<int> {
@@ -20,9 +22,13 @@ class SplashScreenCubit extends SafeCubit<int> {
       animation = 1;
       notify();
 
-      await Future.delayed(const Duration(seconds: 3));
+      // Resolve the destination while the splash animation plays.
+      final results = await Future.wait([
+        Future.delayed(const Duration(seconds: 3)),
+        AppSession.launchRoute(),
+      ]);
 
-      appRouter.replaceAll([const OnboardingRoute()]);
+      appRouter.replaceAll([results[1] as PageRouteInfo]);
     } catch (e) {
       appRouter.replaceAll([const OnboardingRoute()]);
     }
