@@ -22,11 +22,10 @@ class VibeScreen extends StatelessWidget {
     return CubitScope<VibeCubit, int>(
       create: VibeCubit.new,
       builder: (context, controller, _) {
-        return SingleChildScrollView(
-      key: const PageStorageKey('vibe_scroll_key'),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
+        // Group / 1:1 tabs stay pinned; only the content below scrolls.
+        return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
           // SizedBox(height: 20.h),
           Padding(
               padding: EdgeInsets.symmetric(horizontal: 16.w),
@@ -67,6 +66,12 @@ class VibeScreen extends StatelessWidget {
               ),
             ),
 
+          Expanded(
+            child: SingleChildScrollView(
+      key: const PageStorageKey('vibe_scroll_key'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
           SizedBox(height: 24.h),
 
           Padding(
@@ -229,6 +234,9 @@ class VibeScreen extends StatelessWidget {
           SizedBox(height: 24.h),
         ],
       ),
+            ),
+          ),
+      ],
     );
       },
     );
