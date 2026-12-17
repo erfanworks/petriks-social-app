@@ -71,4 +71,4 @@ This project is licensed under the MIT License — see [LICENSE](LICENSE) for de
 ## Developer
 
 Built by [Md. Erfan Hasnat](https://github.com/erfanworks) — Flutter Developer | iOS & Android Apps | Full-Cycle Product Dev.
-Portfolio: https://shawon-flutter.vercel.app · Upwork: https://www.upwork.com/freelancers/~0195c4912b0e4b973f
+Portfolio: https://shawon-flutter.vercel.app · LinkedIn: https://www.linkedin.com/in/erfan-hasnat-shawon-6471b238a
