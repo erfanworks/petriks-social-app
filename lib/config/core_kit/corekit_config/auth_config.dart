@@ -61,6 +61,11 @@ mixin AuthConfig on CoreKitConfig {
     );
   }
 
+  /// CoreKit auto-navigates right after start-up; while the splash is
+  /// showing, [AppSession.launchRoute] owns that decision instead.
+  bool get _isOnSplash =>
+      appRouter.stack.any((r) => r.name == SplashRoute.name);
+
   CkAuthFlowHandlers _authFlowHandlers() {
     return CkAuthFlowHandlers(
       showResetPassword: () {
@@ -71,10 +76,12 @@ mixin AuthConfig on CoreKitConfig {
       },
       onAuthenticated: () {
         ckApiDebug('authenticated');
+        if (_isOnSplash) return; // splash decides the launch route (AppSession)
         appRouter.replaceAll([NavBarRoute()]);
       },
       showLogin: () {
         ckApiDebug('showLogin');
+        if (_isOnSplash) return; // splash decides the launch route (AppSession)
         appRouter.replaceAll([const LoginRoute()]);
       },
     );
