@@ -6,6 +6,7 @@ import 'package:socket_io_client/socket_io_client.dart';
 
 import 'package:petriks_flutter_app/shared/constant/const_color.dart';
 import 'package:petriks_flutter_app/core/service/demo/demo_api.dart';
+import 'package:petriks_flutter_app/features/navbar/cubit/navbar_cubit.dart';
 
 class PlanModel {
   final String id, title, location, date, time, language, type, image, vibe;
@@ -200,7 +201,14 @@ class MyPlanCubit extends SafeCubit<int> {
     if (isClosed) return;
     isSavingPlan = false;
     notify();
-    appRouter.push(NavBarRoute(initialIndex: 2));
+    // GetX parity: the NavBar controller was already alive, so the user
+    // simply returned to the existing NavBar on the My Plan tab.
+    if (appRouter.stack.any((r) => r.name == NavBarRoute.name)) {
+      appRouter.popUntilRouteWithName(NavBarRoute.name);
+      NavbarCubit.current?.onTabTap(1);
+    } else {
+      appRouter.replaceAll([NavBarRoute(initialIndex: 1)]);
+    }
   }
 
   // Date picker
