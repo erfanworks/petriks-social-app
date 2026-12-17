@@ -21,6 +21,9 @@ class HomeCubit extends SafeCubit<int> {
 
   var tabs = ['For You', 'Vibe', 'Feed', 'Community'];
   int selectedTab = 0;
+
+  /// Set by the home screen: scrolls the active tab to the top.
+  void Function()? scrollToTop;
   double radiusValue = 40.0;
 
   void updateRadius(double val) {
