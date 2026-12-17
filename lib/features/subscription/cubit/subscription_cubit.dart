@@ -3,6 +3,7 @@ import 'package:petriks_flutter_app/config/bloc/safe_cubit.dart';
 import 'dart:ui';
 import 'package:petriks_flutter_app/shared/constant/const_string.dart';
 import 'package:petriks_flutter_app/config/route/app_router.dart';
+import 'package:petriks_flutter_app/core/service/session/app_session.dart';
 import 'package:petriks_flutter_app/config/route/app_router.gr.dart';
 
 class PlanFeature {
@@ -82,6 +83,9 @@ class SubscriptionCubit extends SafeCubit<int> {
       appRouter.getBack();
       onConfirmCallback?.call();
     } else {
+      // End of the sign-up flow → next launches open Home directly.
+      await AppSession.completeProfile();
+      if (isClosed) return;
       appRouter.replaceAll([NavBarRoute()]);
     }
   }
