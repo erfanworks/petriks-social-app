@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:petriks_flutter_app/config/route/app_router.dart';
 import 'package:petriks_flutter_app/config/route/app_router.gr.dart';
 import 'package:petriks_flutter_app/core/service/demo/demo_api.dart';
+import 'package:petriks_flutter_app/core/service/session/app_session.dart';
 import 'package:petriks_flutter_app/shared/widget/AppLoader/app_loader.dart';
 
 class PhoneNumberVerifyOtpCubit extends SafeCubit<int> {
@@ -77,6 +78,8 @@ class PhoneNumberVerifyOtpCubit extends SafeCubit<int> {
     if (isClosed) return;
     isLoading = false;
     notify();
+    await AppSession.signIn();
+    if (isClosed) return;
     appRouter.push(const CreateProfileRoute());
   }
 
