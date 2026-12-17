@@ -43,7 +43,12 @@ class NavbarCubit extends SafeCubit<NavbarState> {
       highlighted = false;
     }
     if (index == 0) {
-      HomeCubit.current?.selectTab(0);
+      final home = HomeCubit.current;
+      // Re-tapping Home while already on For You scrolls it to the top.
+      if (state.selectedIndex == 0 && home?.selectedTab == 0) {
+        home?.scrollToTop?.call();
+      }
+      home?.selectTab(0);
     }
     emit(state.copyWith(selectedIndex: index, isMyPlanHighlighted: highlighted));
   }
